@@ -1,0 +1,75 @@
+/**
+ * Theme tokens.
+ *
+ * Colors are stored as raw HSL channels (no `hsl()` wrapper) so Tailwind can
+ * apply alpha at the utility level via `hsl(var(--color-x) / <alpha-value>)`.
+ * This is the ONLY place color is defined — tailwind.config.ts reads these
+ * variables, it never hard-codes a hex value.
+ *
+ * The palette: a warm, near-black editorial ground with two metallic
+ * accents (champagne gold, brushed silver) used sparingly as signal, not
+ * decoration — gold for primary interactive/brand moments, silver for
+ * secondary emphasis. No saturated hue is used anywhere else in the system.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ---------------------------------------------------------------------
+   * Surfaces
+   * ------------------------------------------------------------------- */
+  --color-background: 30 4% 5%; /* page ground */
+  --color-surface: 30 4% 7%; /* raised panels, header on scroll */
+  --color-surface-elevated: 30 4% 9%; /* cards */
+  --color-glass: 30 4% 9%; /* paired with low alpha + backdrop-blur, never used opaque */
+
+  /* ---------------------------------------------------------------------
+   * Borders & separators
+   * ------------------------------------------------------------------- */
+  --color-border: 0 0% 100%; /* used at low alpha, e.g. hsl(var(--color-border) / 0.08) */
+  --color-border-strong: 0 0% 100%; /* used at higher alpha for focus/hover states */
+
+  /* ---------------------------------------------------------------------
+   * Text
+   * ------------------------------------------------------------------- */
+  --color-text-primary: 40 10% 96%;
+  --color-text-secondary: 40 5% 68%;
+  --color-text-muted: 40 4% 46%;
+  --color-text-inverse: 30 4% 7%; /* text on top of gold/silver fills */
+
+  /* ---------------------------------------------------------------------
+   * Brand metals
+   * ------------------------------------------------------------------- */
+  --color-gold: 42 38% 58%;
+  --color-gold-muted: 42 24% 38%;
+  --color-silver: 220 4% 78%;
+  --color-silver-muted: 220 3% 55%;
+
+  /* ---------------------------------------------------------------------
+   * Interaction states
+   * ------------------------------------------------------------------- */
+  --color-focus: var(--color-gold);
+  --color-hover: 0 0% 100%;
+  --color-selection-bg: 42 38% 58%;
+  --color-selection-text: 30 4% 7%;
+
+  /* ---------------------------------------------------------------------
+   * Feedback
+   * ------------------------------------------------------------------- */
+  --color-success: 142 50% 55%;
+  --color-warning: 38 70% 60%;
+  --color-error: 6 65% 58%;
+
+  /* ---------------------------------------------------------------------
+   * Motion (CSS-string mirrors of constants/design-tokens.ts)
+   * ------------------------------------------------------------------- */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-out: cubic-bezier(0, 0.55, 0.45, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-signature: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --duration-fast: 200ms;
+  --duration-base: 350ms;
+  --duration-slow: 600ms;
+}
